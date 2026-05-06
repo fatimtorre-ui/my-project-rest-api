@@ -12,7 +12,7 @@ const idParamSchema = z
     error: 'ID must be a positive integer.',
   })
 
- const projectCreateSchema = z.strictObject({
+const projectCreateSchema = z.strictObject({
   name: z
     .string({ error: 'Project name is required.' })
     .trim()
@@ -41,16 +41,16 @@ const projectPatchSchema = z
     }
   })
 
-   const taskCreateSchema = z.strictObject({
+const taskCreateSchema = z.strictObject({
   title: z
-    .string({ error: 'Task title is required.' })
+    .string({ error: 'Task name is required.' })
     .trim()
-    .min(1, { error: 'Task title is required.' }),
+    .min(1, { error: 'Task name is required.' }),
   description: z.string({ error: 'Description must be a string.' }).optional(),
   status: z
-  .string({ error: statusMessage})
-  .refine((value) => TASK_STATUSES.includes(value), {error: statusMessage})
-  .optional()
+    .string({ error: statusMessage })
+    .refine((value) => TASK_STATUSES.includes(value), { error: statusMessage })
+    .optional(),
 })
 
 const taskPatchSchema = z
@@ -63,10 +63,12 @@ const taskPatchSchema = z
     description: z
       .string({ error: 'Description must be a string.' })
       .optional(),
-      status: z
-  .string({ error: statusMessage})
-  .refine((value) => TASK_STATUSES.includes(value), {error: statusMessage})
-  .optional()
+    status: z
+      .string({ error: statusMessage })
+      .refine((value) => TASK_STATUSES.includes(value), {
+        error: statusMessage,
+      })
+      .optional(),
   })
   .superRefine((value, ctx) => {
     if (Object.keys(value).length === 0) {
@@ -78,7 +80,7 @@ const taskPatchSchema = z
     }
   })
 
-  export function parseIdParam(rawValue, fieldName = 'id') {
+export function parseIdParam(rawValue, fieldName = 'id') {
   const result = idParamSchema.safeParse(rawValue)
 
   if (!result.success) {
@@ -88,7 +90,6 @@ const taskPatchSchema = z
         issue:
           result.error.issues[0]?.message || 'ID must be a positive integer.',
       },
-    
     ])
   }
 
@@ -154,7 +155,7 @@ function validateWithSchema(payload, schema) {
     return []
   }
 
-    return mapZodIssuesToDetails(result.error.issues)
+  return mapZodIssuesToDetails(result.error.issues)
 }
 
 export function validateProjectCreate(payload) {

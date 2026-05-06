@@ -2,7 +2,6 @@ import { eq } from 'drizzle-orm'
 import { nowISO } from './db.js'
 import { users } from './schema.js'
 
-
 export async function findUserByEmail(db, email) {
   const [user] = await db
     .select()

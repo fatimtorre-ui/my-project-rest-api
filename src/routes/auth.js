@@ -49,8 +49,7 @@ auth.post('/register', async (c) => {
       'A user with that email already exists.',
     )
   }
-
-    const passwordHash = await hashPassword(payload.password)
+  const passwordHash = await hashPassword(payload.password)
   const user = await createUser(db, { email: payload.email, passwordHash })
 
   c.header('Location', `/api/auth/users/${user.id}`)
@@ -134,12 +133,12 @@ auth.post('/refresh', async (c) => {
     throw new ApiError(401, 'UNAUTHORIZED', 'Invalid or expired refresh token.')
   }
 
-  if (new Date(session.expires_at) < new Date()) {
+  if (new Date(session.expiresAt) < new Date()) {
     throw new ApiError(401, 'UNAUTHORIZED', 'Invalid or expired refresh token.')
   }
 
   const accessToken = await signAccessToken(
-    { sub: session.user_id },
+    { sub: session.userId },
     c.env.JWT_SECRET,
   )
 
